@@ -15,6 +15,16 @@ import 'package:flutter/foundation.dart'
 /// );
 /// ```
 class DefaultFirebaseOptions {
+  static String _requireApiKey(String envName) {
+    final value = String.fromEnvironment(envName, defaultValue: '');
+    if (value.isEmpty) {
+      throw StateError(
+        'Missing Firebase API key: $envName. Pass it with --dart-define=$envName=YOUR_KEY',
+      );
+    }
+    return value;
+  }
+
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
       return web;
@@ -40,49 +50,42 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCthe1msYgWZ-tF--01Vgvn9tmXr87KKIQ',
-    appId: '1:109157146553:web:4a1d87cf85d18e726fa068',
-    messagingSenderId: '109157146553',
-    projectId: 'parties-19ff8',
-    authDomain: 'parties-19ff8.firebaseapp.com',
-    storageBucket: 'parties-19ff8.firebasestorage.app',
-    measurementId: 'G-TS2QGM5NRV',
-  );
+  static FirebaseOptions get web => FirebaseOptions(
+        apiKey: _requireApiKey('FIREBASE_WEB_API_KEY'),
+        appId: '1:109157146553:web:4a1d87cf85d18e726fa068',
+        messagingSenderId: '109157146553',
+        projectId: 'parties-19ff8',
+        authDomain: 'parties-19ff8.firebaseapp.com',
+        storageBucket: 'parties-19ff8.firebasestorage.app',
+        measurementId: 'G-TS2QGM5NRV',
+      );
 
-  static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAmddOqrW77EJyNXPTx7z8VpjSn6rIpaEw',
-    appId: '1:109157146553:android:18bf5c58d86858906fa068',
-    messagingSenderId: '109157146553',
-    projectId: 'parties-19ff8',
-    storageBucket: 'parties-19ff8.firebasestorage.app',
-  );
+  static FirebaseOptions get android => FirebaseOptions(
+        apiKey: _requireApiKey('FIREBASE_ANDROID_API_KEY'),
+        appId: '1:109157146553:android:18bf5c58d86858906fa068',
+        messagingSenderId: '109157146553',
+        projectId: 'parties-19ff8',
+        storageBucket: 'parties-19ff8.firebasestorage.app',
+      );
 
-  static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBNjjkhW0DPqYpjYWfW9Rzxjr5ZX9kA07U',
-    appId: '1:109157146553:ios:fdf9caad64d98d556fa068',
-    messagingSenderId: '109157146553',
-    projectId: 'parties-19ff8',
-    storageBucket: 'parties-19ff8.firebasestorage.app',
-    iosBundleId: 'com.example.eventease',
-  );
+  static FirebaseOptions get ios => FirebaseOptions(
+        apiKey: _requireApiKey('FIREBASE_IOS_API_KEY'),
+        appId: '1:109157146553:ios:fdf9caad64d98d556fa068',
+        messagingSenderId: '109157146553',
+        projectId: 'parties-19ff8',
+        storageBucket: 'parties-19ff8.firebasestorage.app',
+        iosBundleId: 'com.example.eventease',
+      );
 
-  static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyBNjjkhW0DPqYpjYWfW9Rzxjr5ZX9kA07U',
-    appId: '1:109157146553:ios:fdf9caad64d98d556fa068',
-    messagingSenderId: '109157146553',
-    projectId: 'parties-19ff8',
-    storageBucket: 'parties-19ff8.firebasestorage.app',
-    iosBundleId: 'com.example.eventease',
-  );
+  static FirebaseOptions get macos => ios;
 
-  static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyCthe1msYgWZ-tF--01Vgvn9tmXr87KKIQ',
-    appId: '1:109157146553:web:4afc4113ba95e3b86fa068',
-    messagingSenderId: '109157146553',
-    projectId: 'parties-19ff8',
-    authDomain: 'parties-19ff8.firebaseapp.com',
-    storageBucket: 'parties-19ff8.firebasestorage.app',
-    measurementId: 'G-8MHVDNK5P0',
-  );
+  static FirebaseOptions get windows => FirebaseOptions(
+        apiKey: _requireApiKey('FIREBASE_WEB_API_KEY'),
+        appId: '1:109157146553:web:4afc4113ba95e3b86fa068',
+        messagingSenderId: '109157146553',
+        projectId: 'parties-19ff8',
+        authDomain: 'parties-19ff8.firebaseapp.com',
+        storageBucket: 'parties-19ff8.firebasestorage.app',
+        measurementId: 'G-8MHVDNK5P0',
+      );
 }
